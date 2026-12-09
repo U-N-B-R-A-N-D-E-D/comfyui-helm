@@ -3,6 +3,10 @@
 Status: implemented in `feat/helm-0.5-core`, unit-tested on synthetic tensors, **not yet run on a GPU**. Nothing in
 this document is a measured result.
 
+The M0 harness that will decide what is measured is in [`bench/README.md`](../bench/README.md). It runs on a CPU
+for the plan, the synthetic pipeline test and the report; only `execute` needs a GPU. Its first case is Helm's H3
+`mood` axis against ComfyUI-Dials, and its criteria are frozen before a real run.
+
 ## The idea
 
 Four small nodes, one data type. Each node has one job and the minimum path is two nodes.

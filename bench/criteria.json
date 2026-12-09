@@ -1,0 +1,38 @@
+{
+  "version": "0.5-m0",
+  "status": "proposed",
+  "frozen_at": null,
+  "sha256": null,
+  "notes": [
+    "These thresholds are proposals until the pilot run. Freeze them with `python -m bench.run freeze` before a real run.",
+    "A criterion is a decision rule, not a hope. A failed criterion is a result and is reported as such.",
+    "Synthetic runs never satisfy a criterion; they only test the harness."
+  ],
+  "experiments": {
+    "h3_mood_helm_vs_dials": {
+      "description": "MiniMax H3 mood: Helm Dial vs ComfyUI-Dials, same prompts, seeds, resolution and sampler.",
+      "metrics": {
+        "monotonicity_spearman_min": 0.8,
+        "identity_ssim_min_at_mid": 0.85,
+        "background_ssim_min_at_mid": 0.9,
+        "seam_ratio_max": 2.0,
+        "flicker_ratio_max": 1.5,
+        "audio_required": true,
+        "effect_match_target": 0.1,
+        "effect_match_tolerance": 0.15
+      },
+      "decision": {
+        "identity_margin": 0.03,
+        "monotonicity_margin": 0.05,
+        "rule": "Helm commits to H3 only if it beats Dials on identity_ssim by the margin, or on monotonicity by the margin, or if it shows a cross-model advantage outside H3. Otherwise H3 is a Dials market and Helm focuses on block-level, cross-model and safe_max.",
+        "primary_metrics": [
+          "monotonicity_spearman",
+          "identity_ssim_at_matched_effect",
+          "background_ssim_at_matched_effect",
+          "seam_ratio",
+          "flicker_ratio"
+        ]
+      }
+    }
+  }
+}

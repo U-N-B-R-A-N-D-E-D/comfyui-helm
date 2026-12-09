@@ -10,3 +10,6 @@ __pycache__/
 
 # Generated Registry artifacts
 node.zip
+
+# Benchmark runs (synthetic and real) are local artifacts, not source.
+bench/runs/

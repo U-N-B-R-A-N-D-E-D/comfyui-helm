@@ -1,5 +1,6 @@
 # Development-only — never ship to the Comfy Registry
 /tests/
+/bench/
 /docs/
 /study/
 /.github/

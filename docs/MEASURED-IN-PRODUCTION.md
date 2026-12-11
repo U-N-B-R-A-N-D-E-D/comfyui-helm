@@ -105,5 +105,25 @@ was misread once, in public, as "Helm costs detail".
 - The consumer's criteria file (effect ≥ +8% in ≥ 4/5 seeds; SSIM drop ≤ 0.05; struct ≥ 0.90;
   flat-region HF 0.85-1.20×; cut error ≤ 0.10 s) was written **before** the sweep and is kept with
   its changelog. It is not proposed as a benchmark criterion; it is how a production line decides.
-- Build v10 for every row here. **Build v11 moved ComfyUI to `v0.48.0` after these runs**, so any
-  later row needs its own attribution: the Helm pin is identical, the host is not.
+- Build v10 for the 5-seed sweeps and the numbers above.
+
+## First rows on v11 (ComfyUI `v0.48.0`) — same brief, same plan, same seed
+
+Build v11 landed after the sweep above. The same take, re-rendered on v11, shows that the recipe
+transfers but the host is part of the measurement:
+
+| host | control colour | `mood −0.20 @ 0.40` | flat-region HF | struct corr | cut error max |
+|---|---|---|---|---|---|
+| v10 | 5.12 | 7.61 (+48.6%) | 1.38× | 0.998 | 0.062 s |
+| v11 | 5.27 | 6.86 (+30.2%) | 1.49× | 0.998 | 0.052 s |
+
+Two things worth recording:
+
+- **The control moved** (5.12 → 5.27): ComfyUI 0.48.0 renders the same brief slightly differently, so
+  a cross-host comparison that reuses a v10 control would be wrong. Re-render the control per host.
+- A short 3-shot fast8 smoke on v11 read **+90%**, three times the real-recipe effect. Same host,
+  different scene (a rust-heavy wall), different step count. It is the single clearest example of why
+  the step count and the seed belong in the same row as the strength: one arm of one seed is a
+  picture, not a measurement.
+
+Attribution for v11 rows: release `aad503dc` (`dep-2943b42f`), ComfyUI `v0.48.0`, Helm pin unchanged.

@@ -12,5 +12,20 @@
     "neg": "saturated"
   },
   "note": "built on MiniMax H3 (block 20). Tone/brightness direction.",
-  "helm_version": 2
+  "helm_version": 3,
+  "safe_max_at": {
+    "strength": -0.2,
+    "start_percent": 0.4,
+    "end_percent": 1.0,
+    "steps": 8,
+    "block": 20,
+    "model": "MiniMaxH3Model",
+    "recipe": "i2v fast8 124f",
+    "n": 5,
+    "measured": "2026-12-09"
+  },
+  "polarity": {
+    "positive": "muted/desaturated",
+    "negative": "saturated"
+  }
 }

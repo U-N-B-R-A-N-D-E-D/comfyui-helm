@@ -200,31 +200,45 @@ Images: [`images/bench2/strip.png`](images/bench2/strip.png).
 may be the wash the docs describe. A LoRA baseline is still not measured.
 
 
-## F. Fix vs push, and the step window — measured 2026-10-19
+## F. Fix vs push, and the step window — measured 2026-10-19, corrected 2026-12-15
 
 Pre-registered before the run (no tuning after): an axis **holds** at a mode if (a) its
 CLIP(pos)-CLIP(neg) score moves monotonically across the three strengths in one direction, (b) edge
 density stays >= 50% of the unsteered baseline, and (c) |luminance - baseline| <= 0.20 at every point.
 Otherwise it **washes**.
 
+> **Correction (2026-12-15).** The 2026-10-19 `norm` / `clamp` / `window` renders are 1024×1024,
+> seed 11, each with the axis's own `pos` prompt (saved graphs). The analysis compared them against
+> the 2026-10-18 dose-sweep baseline — 704×704, seed 7, one fixed prompt — so prompt, resolution and
+> seed differed between render and reference. A per-axis baseline (1024×1024, seed 11, pos prompt, no
+> HelmApply) was rendered for the 55 dosed axes on 2026-12-15 and the arms re-scored: **`norm` 4/53
+> and `clamp` 7/53** (originally reported 1/53 and 2/53), and at `start_percent = 0.6` **40 of 43
+> washes and 10 of 10 holds pass** the two per-point conditions (edge ≥ 0.5× baseline and
+> |lum − baseline| ≤ 0.20). Evidence and the Study 02 pre-registration:
+> [`study/WINDOW-LEAD.md`](../study/WINDOW-LEAD.md),
+> [`study/data/baselines-1024.json`](../study/data/baselines-1024.json),
+> [`study/data/baselines-1024.rescore.json`](../study/data/baselines-1024.rescore.json).
+> `push` (10/53) is unchanged: its 704 dose renders and its 704 baseline agree, but `push` and the
+> 2026-10-19 arms are still two settings (fixed prompt / 704 / seed 7 vs per-axis prompt / 1024 /
+> seed 11) and must not be read as one table.
+
 Design: 55 dosed Z-Image axes, the **same** strengths the 2026-10-18 dose sweep used for `push`
 (reused renders, not regenerated), with `norm` (rescale each token to its original norm) and `clamp`
 (move the projection inside a `clamp_k`*||x|| budget) re-rendered at those strengths; 55 step-window
-renders (`start=0.6`, same strength). Seed 11, block from each axis header.
+renders (`start=0.6`, middle strength). Seed 11, block from each axis header.
 
 | mode | holds | washes | unmeasured |
 |:--|--:|--:|--:|
-| push (published) | **10** | 43 | 2 |
-| norm | **1** | 52 | 2 |
-| clamp | **2** | 51 | 2 |
+| push (published, 704, seed 7, fixed prompt) | **10** | 43 | 2 |
+| norm (corrected baseline) | **4** | 49 | 2 |
+| clamp (corrected baseline) | **7** | 46 | 2 |
 
-**Reading — the "fix instead of push" hypothesis is refuted under this criterion.** Norm-preserving and
-projection-clamping do **not** raise the survivor rate; they lower it. The mechanism is visible in the
-per-axis data: `norm`/`clamp` collapse luminance (e.g. `z_aisle_width` from 0.453/0.248 down to 0.072 at
-the top strength; `z_shadow_hardness` to 0.003) while `push` keeps the frame lit. With an axis that is
-large relative to the activation, preserving the norm after the addition does not remove the wash — it
-keeps the frame in the dark. One axis (`z_pro_mist_diffusion`) is the exception: its baseline contrast
-is inverted (CLIP = -0.29), and clamp is the only mode that resolves it.
+**Reading.** Under the corrected baseline the survivor counts for `norm` and `clamp` roughly triple
+(4 and 7 of 53). The original claim that they collapse luminance was an artifact of the mismatched
+baseline; the corrected labels still do not beat `push`, and the three settings are not directly
+comparable. Axes that newly hold under `norm`: `z_bw_film_stock`, `z_overcast_vs_direct`,
+`z_volumetric_beams`; under `clamp`: those three plus `z_mixed_color_sources`, `z_motion_blur`,
+`z_specular_reflection_density`.
 
 **Post-hoc quality ceiling (not part of the pre-registered criterion).** The primary labels have
 no upper bound on saturation or edge density, so a blown-out frame can still pass. Applying an
@@ -238,10 +252,11 @@ labels are unchanged; `strict_push` in `data/axis-labels.json` records this seco
 specular-density axis is clean at 1.5 (edge 1.6x baseline); its 4.44 top dose is not, so use the
 safe band.
 
-**Step window.** Applying `push` only in the last 40% of the schedule moves the frame less: on
-`z_aisle_width` at the same strength, luminance 0.404 -> 0.275 and edge 0.0227 -> 0.0297 (structure is
-better preserved), but it does not rescue a bad direction (`z_shadow_hardness` still washes). So "when"
-is a real, cheap lever — not a fix for a broken axis.
+**Step window.** At `start_percent = 0.6`, middle strength, 40/43 washes and 10/10 holds pass the
+per-point edge + luminance conditions against the corrected per-axis baseline (see
+[`study/WINDOW-LEAD.md`](../study/WINDOW-LEAD.md)). That is one dose point per axis: the
+monotone-CLIP clause cannot be evaluated there. Study 02 re-doses the 40 passing axes at the three
+Study 01 strengths at `start 0.6` and applies the full criterion (pre-registered).
 
 **Where (regional masks).** Z-Image packs 32 text/cond rows before its 4096 spatial tokens, so a
 64x64 mask needs `mask_offset=32` (4128 = 32 + 4096); without it the node refuses. Three 1024^2 demos

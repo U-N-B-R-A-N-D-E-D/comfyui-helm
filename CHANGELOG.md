@@ -4,6 +4,7 @@
 
 The core of the Helm 0.5 node family. Nothing here has been measured on a GPU yet; see `docs/SPEC-0.5.md`.
 
+- **Axis contract v3** (`docs/CONTRACT-V3.md`): `safe_max_at` (start/end window, steps, block, model, strength, n, measured) and `polarity` in the axis header; new axes save as `helm_version: 3`; `HelmApply` warns when applied at a `start_percent` other than the calibrated window (or when `dial` is used on a `safe_max` with no recorded window). `mood` records its production calibration (`-0.20 @ start 0.40, steps 8, n 5`) and polarity; `density` records polarity.
 - **New custom type `HELM`** (`helm_core.py`): a small, immutable, strictly validated object (axis vectors, metadata,
   amount, curve, stage, weights) with a JSON round trip. No pickle.
 - **New `Helm · Axis`** (`HelmAxis`): pick an idea from the library, or build one from several with/without prompt

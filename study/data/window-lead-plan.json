@@ -1,0 +1,396 @@
+{
+ "axes": 78,
+ "labelled": 53,
+ "labels": {
+  "holds": 10,
+  "washes": 43
+ },
+ "window_rows": 55,
+ "window_start_percent": 0.6,
+ "washes_passing_window_edge_lum": 14,
+ "holds_failing_window_edge_lum": 5,
+ "candidates": [
+  "z_bw_film_stock",
+  "z_fluorescent_vs_tungsten",
+  "z_framing_angle",
+  "z_horizon_height",
+  "z_lens_flare_intensity",
+  "z_motion_blur_intensity",
+  "z_pro_mist_diffusion",
+  "z_repetition_vs_variety",
+  "z_shading_intensity",
+  "z_shadows_on_floor",
+  "z_snow_light",
+  "z_sun_angle",
+  "z_symmetry",
+  "z_window_vs_practicals"
+ ],
+ "plan": [
+  {
+   "axis": "z_bw_film_stock",
+   "strengths": [
+    0.1241,
+    0.2482,
+    0.4963
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_fluorescent_vs_tungsten",
+   "strengths": [
+    0.8337,
+    1.6673,
+    3.3346
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_framing_angle",
+   "strengths": [
+    1.6899,
+    3.3797,
+    6.7594
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_horizon_height",
+   "strengths": [
+    2.4772,
+    4.9544,
+    9.9087
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_lens_flare_intensity",
+   "strengths": [
+    1.5655,
+    3.1311,
+    6.2622
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_motion_blur_intensity",
+   "strengths": [
+    1.7244,
+    3.4489,
+    6.8977
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_pro_mist_diffusion",
+   "strengths": [
+    0.1494,
+    0.2989,
+    0.5978
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_repetition_vs_variety",
+   "strengths": [
+    1.2858,
+    2.5717,
+    5.1434
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_shading_intensity",
+   "strengths": [
+    1.8213,
+    3.6425,
+    7.2851
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_shadows_on_floor",
+   "strengths": [
+    2.2833,
+    4.5666,
+    9.1333
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_snow_light",
+   "strengths": [
+    1.2541,
+    2.5082,
+    5.0163
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_sun_angle",
+   "strengths": [
+    1.2629,
+    2.5258,
+    5.0516
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_symmetry",
+   "strengths": [
+    0.1241,
+    0.2483,
+    0.4965
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  },
+  {
+   "axis": "z_window_vs_practicals",
+   "strengths": [
+    0.5577,
+    1.1154,
+    2.2307
+   ],
+   "mode": "push",
+   "start_percent": 0.6,
+   "seed": 11
+  }
+ ],
+ "candidates_detail": [
+  {
+   "axis": "z_bw_film_stock",
+   "category": "material",
+   "label_push": "washes",
+   "edge_ratio_win": 0.65,
+   "lum_win": 0.31629,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    0.1241,
+    0.2482,
+    0.4963
+   ]
+  },
+  {
+   "axis": "z_fluorescent_vs_tungsten",
+   "category": "light",
+   "label_push": "washes",
+   "edge_ratio_win": 0.511,
+   "lum_win": 0.43789,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    0.8337,
+    1.6673,
+    3.3346
+   ]
+  },
+  {
+   "axis": "z_framing_angle",
+   "category": "camera",
+   "label_push": "washes",
+   "edge_ratio_win": 0.688,
+   "lum_win": 0.35622,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    1.6899,
+    3.3797,
+    6.7594
+   ]
+  },
+  {
+   "axis": "z_horizon_height",
+   "category": "camera",
+   "label_push": "washes",
+   "edge_ratio_win": 1.071,
+   "lum_win": 0.3985,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    2.4772,
+    4.9544,
+    9.9087
+   ]
+  },
+  {
+   "axis": "z_lens_flare_intensity",
+   "category": "light",
+   "label_push": "washes",
+   "edge_ratio_win": 1.737,
+   "lum_win": 0.4593,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    1.5655,
+    3.1311,
+    6.2622
+   ]
+  },
+  {
+   "axis": "z_motion_blur_intensity",
+   "category": "camera",
+   "label_push": "washes",
+   "edge_ratio_win": 0.517,
+   "lum_win": 0.45219,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    1.7244,
+    3.4489,
+    6.8977
+   ]
+  },
+  {
+   "axis": "z_pro_mist_diffusion",
+   "category": "atmosphere",
+   "label_push": "washes",
+   "edge_ratio_win": 0.726,
+   "lum_win": 0.33025,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    0.1494,
+    0.2989,
+    0.5978
+   ]
+  },
+  {
+   "axis": "z_repetition_vs_variety",
+   "category": "geometry",
+   "label_push": "washes",
+   "edge_ratio_win": 1.811,
+   "lum_win": 0.55905,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    1.2858,
+    2.5717,
+    5.1434
+   ]
+  },
+  {
+   "axis": "z_shading_intensity",
+   "category": "material",
+   "label_push": "washes",
+   "edge_ratio_win": 3.902,
+   "lum_win": 0.46374,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    1.8213,
+    3.6425,
+    7.2851
+   ]
+  },
+  {
+   "axis": "z_shadows_on_floor",
+   "category": "geometry",
+   "label_push": "washes",
+   "edge_ratio_win": 0.908,
+   "lum_win": 0.38173,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    2.2833,
+    4.5666,
+    9.1333
+   ]
+  },
+  {
+   "axis": "z_snow_light",
+   "category": "light",
+   "label_push": "washes",
+   "edge_ratio_win": 1.183,
+   "lum_win": 0.58263,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    1.2541,
+    2.5082,
+    5.0163
+   ]
+  },
+  {
+   "axis": "z_sun_angle",
+   "category": "light",
+   "label_push": "washes",
+   "edge_ratio_win": 1.128,
+   "lum_win": 0.38329,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    1.2629,
+    2.5258,
+    5.0516
+   ]
+  },
+  {
+   "axis": "z_symmetry",
+   "category": "camera",
+   "label_push": "washes",
+   "edge_ratio_win": 1.329,
+   "lum_win": 0.40002,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    0.1241,
+    0.2483,
+    0.4965
+   ]
+  },
+  {
+   "axis": "z_window_vs_practicals",
+   "category": "light",
+   "label_push": "washes",
+   "edge_ratio_win": 1.713,
+   "lum_win": 0.59898,
+   "lum_base": 0.4958,
+   "ok_edge": true,
+   "ok_lum": true,
+   "strengths": [
+    0.5577,
+    1.1154,
+    2.2307
+   ]
+  }
+ ]
+}

@@ -1,0 +1,898 @@
+{
+ "counts": {
+  "push": {
+   "old": 0,
+   "new": 0
+  },
+  "norm": {
+   "old": 1,
+   "new": 4
+  },
+  "clamp": {
+   "old": 2,
+   "new": 7
+  }
+ },
+ "detail": [
+  {
+   "axis": "z_aisle_width",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.18,
+    "lum_delta": 0.051,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_artificial_light_bursts",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.6,
+    "lum_delta": 0.133,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_atmospheric_haze_density",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.47,
+    "lum_delta": 0.086,
+    "pass": false
+   }
+  },
+  {
+   "axis": "z_backlight_rim",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.66,
+    "lum_delta": 0.173,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_bw_film_stock",
+   "norm": {
+    "old": "washes",
+    "new": "holds"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "holds"
+   },
+   "window": {
+    "edge_ratio": 1.06,
+    "lum_delta": 0.01,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_camera_motion_intensity",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.44,
+    "lum_delta": 0.084,
+    "pass": false
+   }
+  },
+  {
+   "axis": "z_corridor_orientation",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.31,
+    "lum_delta": 0.029,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_figure_ground_separation",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.04,
+    "lum_delta": 0.081,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_film_grain",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.91,
+    "lum_delta": 0.083,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_fluorescent_vs_tungsten",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.53,
+    "lum_delta": 0.133,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_fog_density",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.71,
+    "lum_delta": 0.004,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_foreground_occlusion",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.76,
+    "lum_delta": 0.025,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_framing_angle",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.57,
+    "lum_delta": 0.021,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_geometric_vs_organic",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.1,
+    "lum_delta": 0.083,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_high_key_vs_low_key",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.52,
+    "lum_delta": 0.16,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_horizon_height",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.05,
+    "lum_delta": 0.051,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_lens_distortion",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.1,
+    "lum_delta": 0.104,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_lens_flare_intensity",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.44,
+    "lum_delta": 0.092,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_light_source_position",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.76,
+    "lum_delta": 0.062,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_matte_vs_glossy",
+   "norm": {
+    "old": "unmeasured",
+    "new": "unmeasured"
+   },
+   "clamp": {
+    "old": "unmeasured",
+    "new": "unmeasured"
+   },
+   "window": {
+    "edge_ratio": 0.91,
+    "lum_delta": 0.025,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_mixed_color_sources",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "holds"
+   },
+   "window": {
+    "edge_ratio": 1.37,
+    "lum_delta": 0.014,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_motion_blur",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "holds"
+   },
+   "window": {
+    "edge_ratio": 0.97,
+    "lum_delta": 0.007,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_motion_blur_intensity",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.98,
+    "lum_delta": 0.057,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_night_practicals",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.52,
+    "lum_delta": 0.054,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_overcast_vs_direct",
+   "norm": {
+    "old": "washes",
+    "new": "holds"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.14,
+    "lum_delta": 0.021,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_perspective_convergence",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.98,
+    "lum_delta": 0.038,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_prism_effect_intensity",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.51,
+    "lum_delta": 0.126,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_pro_mist_diffusion",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "holds",
+    "new": "holds"
+   },
+   "window": {
+    "edge_ratio": 1.19,
+    "lum_delta": 0.002,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_raking_light_angle",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.01,
+    "lum_delta": 0.035,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_refraction_focus",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.48,
+    "lum_delta": 0.177,
+    "pass": false
+   }
+  },
+  {
+   "axis": "z_refraction_index_shift",
+   "norm": {
+    "old": "unmeasured",
+    "new": "unmeasured"
+   },
+   "clamp": {
+    "old": "unmeasured",
+    "new": "unmeasured"
+   },
+   "window": {
+    "edge_ratio": 1.04,
+    "lum_delta": 0.012,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_repetition_vs_variety",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.58,
+    "lum_delta": 0.164,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_saturated_vs_muted_stock",
+   "norm": {
+    "old": "holds",
+    "new": "holds"
+   },
+   "clamp": {
+    "old": "holds",
+    "new": "holds"
+   },
+   "window": {
+    "edge_ratio": 2.53,
+    "lum_delta": 0.036,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_sensor_noise_iso",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.33,
+    "lum_delta": 0.063,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_shading_intensity",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 2.97,
+    "lum_delta": 0.152,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_shadow_depth",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.75,
+    "lum_delta": 0.074,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_shadow_hardness",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.84,
+    "lum_delta": 0.149,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_shadows_on_floor",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.91,
+    "lum_delta": 0.023,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_snow_light",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.9,
+    "lum_delta": 0.133,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_spatial_depth",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.09,
+    "lum_delta": 0.071,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_specular_reflection_density",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "holds"
+   },
+   "window": {
+    "edge_ratio": 1.6,
+    "lum_delta": 0.03,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_specular_reflection_intensity",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 2.45,
+    "lum_delta": 0.044,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_subject_scale",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.98,
+    "lum_delta": 0.04,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_sun_angle",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.96,
+    "lum_delta": 0.009,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_sun_direction",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.47,
+    "lum_delta": 0.023,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_sun_raking_angle",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.94,
+    "lum_delta": 0.071,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_surface_reflection_intensity",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.09,
+    "lum_delta": 0.022,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_symmetry",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.02,
+    "lum_delta": 0.014,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_telephoto_compression",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.66,
+    "lum_delta": 0.086,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_vanishing_point_position",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.91,
+    "lum_delta": 0.091,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_vignetting",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 0.61,
+    "lum_delta": 0.098,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_volumetric_beams",
+   "norm": {
+    "old": "washes",
+    "new": "holds"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "holds"
+   },
+   "window": {
+    "edge_ratio": 1.07,
+    "lum_delta": 0.007,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_volumetric_scattering",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.36,
+    "lum_delta": 0.093,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_wet_vs_dry_reflectance",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.21,
+    "lum_delta": 0.106,
+    "pass": true
+   }
+  },
+  {
+   "axis": "z_window_vs_practicals",
+   "norm": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "clamp": {
+    "old": "washes",
+    "new": "washes"
+   },
+   "window": {
+    "edge_ratio": 1.21,
+    "lum_delta": 0.177,
+    "pass": true
+   }
+  }
+ ]
+}

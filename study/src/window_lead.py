@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""Study 02 lead — the step window on the 43 washes.
+"""Study 02 lead — the step window, after the baseline correction (2026-12-15).
 
-`study/data/window.csv` is the 55 step-window renders from 2026-10-19: one per axis at
-`start_percent = 0.6`, middle push strength, mode push. One point per axis cannot be scored
-with the Study 01 criterion (which needs the CLIP score monotone over the three strengths),
-but its two per-point conditions do not need monotonicity:
+Background
+----------
+Study 01 scored the 2026-10-19 `norm`, `clamp` and `window` renders against the baseline of the
+2026-10-18 dose sweep: a single 704x704 render, seed 7, fixed prompt. Those renders are 1024x1024,
+seed 11, and each uses the axis's own `pos` prompt — so the old comparison mixed prompt,
+resolution and seed (see `study/WINDOW-LEAD.md`).
 
-    edge density >= 50% of the unsteered baseline
-    |luminance - baseline luminance| <= 0.20
+`study/data/baselines-1024.json` is the corrected baseline: one render per axis, 1024x1024,
+seed 11, pos prompt, no HelmApply (rendered 2026-12-15, Comfy Cloud, Z-Image turbo bf16).
+`study/data/baselines-1024.rescore.json` holds the re-scored labels.
 
-Applying those two to the window renders shows how many of the 43 washes stop collapsing
-at a late window. That is the lead this script quantifies; Study 02 (WINDOW-LEAD.md) re-doses
-the candidates with the full three-strength criterion.
+This script prints the corrected single-point window test and emits the Study 02 plan:
+every `washes` axis whose window render passes edge >= 0.5x baseline and |lum - baseline| <= 0.20
+gets its three Study 01 push strengths, to re-dose at `start_percent = 0.6` with the full criterion.
 
 Run:  python study/src/window_lead.py [--json]
-
-Reads only files committed under study/data/ and docs/data/.
 """
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import pathlib
 import sys
@@ -30,91 +30,69 @@ EDGE_MIN = 0.50
 LUM_MAX = 0.20
 
 
-def _f(x):
-    try:
-        return float(x)
-    except (TypeError, ValueError):
-        return None
-
-
 def load():
-    axes = {r["axis"]: r for r in csv.DictReader((ROOT / "study/data/axes.csv").open())}
-    window = {r["axis"]: r for r in csv.DictReader((ROOT / "study/data/window.csv").open())}
+    labels = json.loads((ROOT / "docs/data/axis-labels.json").read_text())
+    base = json.loads((ROOT / "study/data/baselines-1024.json").read_text())["baselines"]
     dose = json.loads((ROOT / "docs/data/zimage-dose-response.json").read_text())
     strengths = {}
     for r in dose:
         strengths.setdefault(r["axis"], set()).add(round(float(r["strength"]), 4))
-    return axes, window, {k: sorted(v) for k, v in strengths.items()}
+    strengths = {k: sorted(v) for k, v in strengths.items()}
+    return labels["axes"], base, strengths
 
 
-def classify():
-    axes, window, strengths = load()
-    passes, fails_hold, washes_other = [], [], []
-    for a, r in sorted(axes.items()):
-        if r["label_push"] not in ("holds", "washes") or a not in window:
+def window_pass(win, base):
+    e_ok = win.get("edge", 0) >= EDGE_MIN * base["edge"]
+    l_ok = abs(win.get("lum", 0) - base["lum"]) <= LUM_MAX
+    return bool(e_ok and l_ok), round(win.get("edge", 0) / base["edge"], 2), round(abs(win.get("lum", 0) - base["lum"]), 3)
+
+
+def build():
+    labels, base, strengths = load()
+    rows = []
+    for axis, a in sorted(labels.items()):
+        if axis not in base:
             continue
-        w = window[a]
-        er = _f(w.get("edge_ratio"))
-        lum = _f(w.get("lum"))
-        base = _f(r.get("base_lum"))
-        ok_edge = er is not None and er >= EDGE_MIN
-        ok_lum = lum is not None and base is not None and abs(lum - base) <= LUM_MAX
-        rec = {
-            "axis": a,
-            "category": r["category"],
-            "label_push": r["label_push"],
-            "edge_ratio_win": er,
-            "lum_win": lum,
-            "lum_base": base,
-            "ok_edge": ok_edge,
-            "ok_lum": ok_lum,
-            "strengths": strengths.get(a, []),
-        }
-        if r["label_push"] == "washes":
-            (passes if (ok_edge and ok_lum) else washes_other).append(rec)
-        elif not (ok_edge and ok_lum):
-            fails_hold.append(rec)
-    return passes, fails_hold, washes_other
+        w = (a.get("window") or [None])[0]
+        if not w:
+            continue
+        ok, er, ld = window_pass(w, base[axis])
+        push_label = (a.get("labels") or {}).get("push") or ""
+        rows.append({"axis": axis, "category": a.get("category"),
+                     "label_push": push_label, "window_pass": ok,
+                     "edge_ratio": er, "lum_delta": ld,
+                     "strengths": strengths.get(axis, [])})
+    washes = [r for r in rows if r["label_push"] == "washes"]
+    holds = [r for r in rows if r["label_push"] == "holds"]
+    candidates = [r for r in washes if r["window_pass"]]
+    return rows, washes, holds, candidates
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--json", action="store_true", help="print the plan as JSON")
+    ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
-    axes, window, strengths = load()
-    passes, fails_hold, washes_other = classify()
-    holds = [r for a, r in axes.items() if r["label_push"] == "holds"]
-    washes = [r for a, r in axes.items() if r["label_push"] == "washes"]
+    rows, washes, holds, candidates = build()
+    plan = [{"axis": r["axis"], "strengths": r["strengths"], "mode": "push",
+             "start_percent": 0.6, "seed": 11} for r in candidates]
     summary = {
-        "axes": len(axes),
-        "labelled": len(holds) + len(washes),
-        "labels": {"holds": len(holds), "washes": len(washes)},
-        "window_rows": len(window),
-        "window_start_percent": 0.6,
-        "washes_passing_window_edge_lum": len(passes),
-        "holds_failing_window_edge_lum": len(fails_hold),
-        "candidates": [r["axis"] for r in passes],
-        "plan": [
-            {"axis": r["axis"], "strengths": r["strengths"], "mode": "push",
-             "start_percent": 0.6, "seed": 11}
-            for r in passes
-        ],
+        "axes": len(rows),
+        "washes": len(washes),
+        "holds": len(holds),
+        "washes_passing_window_edge_lum": len(candidates),
+        "holds_passing_window_edge_lum": sum(1 for r in holds if r["window_pass"]),
+        "candidates": [r["axis"] for r in candidates],
+        "plan": plan,
     }
     if args.json:
-        print(json.dumps({**summary, "candidates_detail": passes}, indent=1))
+        print(json.dumps({**summary, "candidates_detail": candidates}, indent=1))
         return 0
-    print(f"axes: {len(axes)}  labelled: {len(holds) + len(washes)}  holds {len(holds)}  washes {len(washes)}")
-    print(f"window renders: {len(window)} at start_percent 0.6 (middle strength only)")
-    print(f"washes that pass edge>=.5 and |lum-base|<=.20 at the window: {len(passes)} / {len(washes)}")
-    print(f"holds that do NOT pass those two at the window: {len(fails_hold)} / {len(holds)}")
-    print("\ncandidates to re-dose with the 3-strength criterion:")
-    for r in passes:
-        print(f"  {r['axis']:32s} edge={r['edge_ratio_win']:.2f}  "
-              f"lum {r['lum_base']:.2f}->{r['lum_win']:.2f}  strengths={r['strengths']}")
-    print("\nholds that fail the window conditions (not candidates):")
-    for r in fails_hold:
-        print(f"  {r['axis']:32s} edge={r['edge_ratio_win']:.2f}  "
-              f"lum {r['lum_base']:.2f}->{r['lum_win']:.2f}")
+    print(f"axes {len(rows)} | washes {len(washes)} | holds {len(holds)}")
+    print(f"washes passing window edge+lum (corrected baseline): {len(candidates)}/{len(washes)}")
+    print(f"holds  passing window edge+lum (corrected baseline): {summary['holds_passing_window_edge_lum']}/{len(holds)}")
+    print("\ncandidates to re-dose at start 0.6 with the 3-strength criterion:")
+    for r in candidates:
+        print(f"  {r['axis']:32s} edge={r['edge_ratio']:.2f} lum_d={r['lum_delta']:.3f}")
     return 0
 
 

@@ -1,0 +1,151 @@
+{
+  "id": "h3_mood_helm_vs_dials",
+  "title": "MiniMax H3 mood: Helm Dial vs ComfyUI-Dials",
+  "status": "planned",
+  "model": "MiniMax H3",
+  "model_note": "The same H3 checkpoint, text encoder, VAE and sampler in both variants. Only the steering node changes.",
+  "prompts": [
+    {
+      "id": "corridor",
+      "text": "a long corridor of glass server racks at dusk, cold blue light, shallow depth of field, 35mm, no people"
+    },
+    {
+      "id": "portrait",
+      "text": "a portrait of a woman in a grey coat standing in an empty concrete room, soft window light, 50mm, neutral expression"
+    },
+    {
+      "id": "landscape",
+      "text": "a wide shot of a rocky coastline at overcast noon, wet stones, distant fog, 24mm, no people"
+    }
+  ],
+  "seeds": [11, 23],
+  "resolution": [832, 480],
+  "frames": 121,
+  "fps": 24,
+  "profiles": {
+    "pilot": {
+      "prompts": ["corridor"],
+      "seeds": [11],
+      "conditions": ["helm_0", "helm_0.5", "helm_1.0", "dials_0", "dials_1.0", "dials_2.0"]
+    },
+    "full": {
+      "prompts": ["corridor", "portrait", "landscape"],
+      "seeds": [11, 23],
+      "conditions": "all"
+    }
+  },
+  "variants": {
+    "helm": {
+      "workflow": "bench/workflows/h3_helm_api.json",
+      "patch": {
+        "prompt": ["5", "prompt"],
+        "seed": ["6", "noise_seed"],
+        "width": ["5", "width"],
+        "height": ["5", "height"],
+        "length": ["5", "length"],
+        "amount": ["15", "amount"],
+        "axis": ["15", "axis"],
+        "filename_prefix": ["14", "filename_prefix"]
+      }
+    },
+    "dials": {
+      "workflow": "bench/workflows/h3_dials_api.json",
+      "patch": {
+        "prompt": ["7", "prompt"],
+        "seed": ["8", "noise_seed"],
+        "width": ["7", "width"],
+        "height": ["7", "height"],
+        "length": ["7", "length"],
+        "strength": ["3", "strength"],
+        "dial": ["2", "dial_name"],
+        "filename_prefix": ["16", "filename_prefix"]
+      }
+    }
+  },
+  "conditions": [
+    {
+      "id": "helm_0",
+      "label": "Helm baseline (amount 0)",
+      "variant": "helm",
+      "role": "baseline",
+      "amount": 0.0,
+      "axis": "mood"
+    },
+    {
+      "id": "helm_0.25",
+      "label": "Helm amount 0.25",
+      "variant": "helm",
+      "role": "dose",
+      "amount": 0.25,
+      "axis": "mood"
+    },
+    {
+      "id": "helm_0.5",
+      "label": "Helm amount 0.5",
+      "variant": "helm",
+      "role": "dose",
+      "amount": 0.5,
+      "axis": "mood"
+    },
+    {
+      "id": "helm_1.0",
+      "label": "Helm amount 1.0",
+      "variant": "helm",
+      "role": "dose",
+      "amount": 1.0,
+      "axis": "mood"
+    },
+    {
+      "id": "dials_0",
+      "label": "Dials baseline (strength 0)",
+      "variant": "dials",
+      "role": "baseline",
+      "dials_strength": 0.0,
+      "dial": "dials/h3_evil_sinister.safetensors"
+    },
+    {
+      "id": "dials_0.5",
+      "label": "Dials +0.5",
+      "variant": "dials",
+      "role": "dose",
+      "dials_strength": 0.5,
+      "dial": "dials/h3_evil_sinister.safetensors"
+    },
+    {
+      "id": "dials_1.0",
+      "label": "Dials +1.0",
+      "variant": "dials",
+      "role": "dose",
+      "dials_strength": 1.0,
+      "dial": "dials/h3_evil_sinister.safetensors"
+    },
+    {
+      "id": "dials_2.0",
+      "label": "Dials +2.0",
+      "variant": "dials",
+      "role": "dose",
+      "dials_strength": 2.0,
+      "dial": "dials/h3_evil_sinister.safetensors"
+    }
+  ],
+  "metrics": [
+    "mean_abs_diff",
+    "ssim",
+    "center_ssim",
+    "background_ssim",
+    "lowfreq_ssim",
+    "luminance",
+    "saturation",
+    "edge_density",
+    "motion",
+    "flicker",
+    "seam_ratio",
+    "has_audio"
+  ],
+  "criteria": "h3_mood_helm_vs_dials",
+  "notes": [
+    "Dials is a prompt-space dial; Helm is a block-level axis. The comparison is about the rendered result, not the mechanism.",
+    "The Dials file is a MiniMax H3 derivative under its community licence; the Helm axis is the shipped mood axis.",
+    "Identity here is a structural proxy (center-crop SSIM), not face recognition. The report says so."
+  ]
+}

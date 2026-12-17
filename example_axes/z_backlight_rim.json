@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 10.239,
+  "safe_max": null,
+  "from": {
+    "pos": "z_backlight_rim_pos",
+    "neg": "z_backlight_rim_neg"
+  },
+  "helm_version": 2,
+  "created": 1792273239.1350048
+}

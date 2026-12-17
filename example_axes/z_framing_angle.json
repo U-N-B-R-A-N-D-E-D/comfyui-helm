@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 5.12,
+  "safe_max": null,
+  "from": {
+    "pos": "z_framing_angle_pos",
+    "neg": "z_framing_angle_neg"
+  },
+  "helm_version": 2,
+  "created": 1792271594.8106637
+}

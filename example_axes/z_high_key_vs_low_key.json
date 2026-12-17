@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 26.872,
+  "safe_max": null,
+  "from": {
+    "pos": "z_high_key_vs_low_key_pos",
+    "neg": "z_high_key_vs_low_key_neg"
+  },
+  "helm_version": 2,
+  "created": 1792273198.0271125
+}

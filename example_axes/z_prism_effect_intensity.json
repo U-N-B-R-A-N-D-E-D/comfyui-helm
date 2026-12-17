@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 6.579,
+  "safe_max": null,
+  "from": {
+    "pos": "z_prism_effect_intensity_pos",
+    "neg": "z_prism_effect_intensity_neg"
+  },
+  "helm_version": 2,
+  "created": 1792272498.9202304
+}

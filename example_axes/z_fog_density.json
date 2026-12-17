@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 48.348,
+  "safe_max": null,
+  "from": {
+    "pos": "z_fog_density_pos",
+    "neg": "z_fog_density_neg"
+  },
+  "helm_version": 2,
+  "created": 1792273074.7755568
+}

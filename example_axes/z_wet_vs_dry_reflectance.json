@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 12.779,
+  "safe_max": null,
+  "from": {
+    "pos": "z_wet_vs_dry_reflectance_pos",
+    "neg": "z_wet_vs_dry_reflectance_neg"
+  },
+  "helm_version": 2,
+  "created": 1792273979.7688177
+}

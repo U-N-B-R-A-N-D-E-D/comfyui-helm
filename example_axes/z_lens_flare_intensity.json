@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 5.527,
+  "safe_max": null,
+  "from": {
+    "pos": "z_lens_flare_intensity_pos",
+    "neg": "z_lens_flare_intensity_neg"
+  },
+  "helm_version": 2,
+  "created": 1792271635.9654934
+}

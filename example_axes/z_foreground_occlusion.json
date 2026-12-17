@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 15.28,
+  "safe_max": null,
+  "from": {
+    "pos": "z_foreground_occlusion_pos",
+    "neg": "z_foreground_occlusion_neg"
+  },
+  "helm_version": 2,
+  "created": 1792274228.2771335
+}

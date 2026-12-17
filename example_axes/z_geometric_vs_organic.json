@@ -1,0 +1,15 @@
+{
+  "kind": "axis",
+  "dim": 3840,
+  "block": 15,
+  "model": "NextDiT",
+  "module": null,
+  "norm": 13.887,
+  "safe_max": null,
+  "from": {
+    "pos": "z_geometric_vs_organic_pos",
+    "neg": "z_geometric_vs_organic_neg"
+  },
+  "helm_version": 2,
+  "created": 1792274516.5530572
+}

@@ -92,7 +92,7 @@ def test_write_meta_preserves_created_and_sets_version(helm):
     helm.nodes._write_meta("mk_keep", {"kind": "axis", "created": 123})
     meta = helm.nodes._read_meta("mk_keep")
     assert meta["created"] == 123
-    assert meta["helm_version"] == 2
+    assert meta["helm_version"] == 3
     assert meta["kind"] == "axis"
 
 
@@ -100,7 +100,7 @@ def test_write_meta_defaults_created_and_version(helm):
     helm.nodes._write_meta("mk_fresh", {"kind": "axis"})
     meta = helm.nodes._read_meta("mk_fresh")
     assert isinstance(meta["created"], (int, float))
-    assert meta["helm_version"] == 2
+    assert meta["helm_version"] == 3
 
 
 def test_write_meta_does_not_assign_none_over_value(helm):

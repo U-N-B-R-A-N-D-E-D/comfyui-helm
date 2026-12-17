@@ -12,5 +12,9 @@
     "neg": "packed hall"
   },
   "note": "built on MiniMax H3 (block 20). Removes content; geometry holds.",
-  "helm_version": 2
+  "helm_version": 3,
+  "polarity": {
+    "positive": "emptier (removes content)",
+    "negative": "more packed"
+  }
 }

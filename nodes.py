@@ -133,7 +133,7 @@ def _meta_from_header(header):
                 continue
             except (TypeError, ValueError):
                 pass
-        elif k in ("from", "probe"):
+        elif k in ("from", "probe", "safe_max_at", "polarity"):
             try:
                 out[k] = json.loads(v)
                 continue
@@ -156,7 +156,7 @@ def _save_tensor(name, tensor, meta, key="axis"):
     it is greppable and hand-editable -- but the file is complete without it."""
     os.makedirs(AXIS_DIR, exist_ok=True)
     meta = dict(meta)
-    meta.setdefault("helm_version", 2)
+    meta.setdefault("helm_version", 3)
     meta.setdefault("created", time.time())
     meta.setdefault("model", None)
     meta.setdefault("module", None)
@@ -172,7 +172,7 @@ def _save_axis(name, vec, meta):
 
 def _write_meta(name, meta):
     try:
-        meta.setdefault("helm_version", 2)
+        meta.setdefault("helm_version", 3)
         meta.setdefault("created", time.time())
         meta.setdefault("model", None)
         meta.setdefault("module", None)
@@ -922,6 +922,29 @@ class HelmVector:
         return (axis,)
 
 
+def _warn_safe_window(axis, meta, start_percent, dial):
+    """Contract v3: `safe_max` is a band measured at a window (`safe_max_at`), not a property of the axis.
+
+    `safe_max_at` carries at least `start_percent` (plus end_percent, steps, block, model, strength,
+    n, measured). Applying the axis at another start_percent is allowed but says so: a strength that
+    holds at one window can invent texture at another (docs/MEASURED-IN-PRODUCTION.md).
+    """
+    at = meta.get("safe_max_at")
+    if isinstance(at, dict) and at.get("start_percent") is not None:
+        try:
+            want = float(at.get("start_percent"))
+        except (TypeError, ValueError):
+            return
+        if abs(float(start_percent) - want) > 1e-6:
+            print(f"[helm] warning: axis '{axis}' was calibrated at start_percent={want:.2f} "
+                  f"(safe_max_at); applied at start_percent={float(start_percent):.2f}. The band is not "
+                  f"transferable between windows — a strength that holds at one can invent texture at another.")
+        return
+    if dial:
+        print(f"[helm] warning: axis '{axis}' records safe_max but no safe_max_at, so its calibration "
+              f"window is unknown; dial={dial} is not a window-verified band.")
+
+
 class HelmApply:
     @classmethod
     def INPUT_TYPES(cls):
@@ -990,6 +1013,7 @@ class HelmApply:
                 print(f"[helm] warning: axis '{axis}' has no safe_max; strength={strength} is unclamped. "
                       f"Rebuild the axis with a safe_max to enable the verified band.")
         else:
+            _warn_safe_window(axis, meta, start_percent, dial)
             if dial:
                 strength = round(dial * safe, 4)
             if abs(strength) > safe:

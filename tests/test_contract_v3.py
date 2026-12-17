@@ -92,3 +92,20 @@ def test_shipped_density_axis_records_its_polarity(helm):
     meta = json.load(open(os.path.join(root, "example_axes", "density.json"), encoding="utf-8"))
     assert meta["polarity"]["positive"].startswith("emptier")
     assert meta["polarity"]["negative"] == "more packed"
+
+
+def test_shipped_mood_safetensors_header_carries_safe_max_at(helm):
+    """The sidecar and the binary header must say the same thing: a consumer that parses
+    __metadata__ directly must also see safe_max_at/polarity, not just the .json reader."""
+    root = os.path.dirname(os.path.realpath(helm.nodes.__file__))
+    meta = helm.nodes._load_axis_meta(os.path.join(root, "example_axes", "mood.safetensors"))
+    assert meta["safe_max_at"]["start_percent"] == 0.4
+    assert meta["polarity"]["positive"] == "muted/desaturated"
+    assert str(meta["helm_version"]) == "3"
+
+
+def test_shipped_density_safetensors_header_carries_polarity(helm):
+    root = os.path.dirname(os.path.realpath(helm.nodes.__file__))
+    meta = helm.nodes._load_axis_meta(os.path.join(root, "example_axes", "density.safetensors"))
+    assert meta["polarity"]["negative"] == "more packed"
+    assert str(meta["helm_version"]) == "3"

@@ -1,7 +1,7 @@
 # Study 02 — the step-window lead (corrected 2026-12-15)
 
-**Status:** pre-registered 2026-12-15, after correcting the baseline of Study 01's 2026-10-19
-arms. Frozen plan in [`study/data/window-lead-plan.json`](data/window-lead-plan.json).
+**Status:** pre-registered 2026-12-15, ran 2026-12-18 (**17/40 hold**, see §6), after correcting the
+baseline of Study 01's 2026-10-19 arms. Frozen plan in [`study/data/window-lead-plan.json`](data/window-lead-plan.json).
 Corrected per-axis baseline stats: [`study/data/baselines-1024.json`](data/baselines-1024.json).
 
 ## 1. A correction to Study 01 (§F) first
@@ -106,3 +106,29 @@ within one setting rather than across the two Study 01 settings.
 - Does not reinstate `push 10/53` as comparable with the corrected `norm`/`clamp` numbers.
 - The corrected `baselines-1024.json` is a derived table over renders that live outside git; the
   graphs used are the archived evolution graphs with the `HelmApply` node removed.
+
+## 6. Results — 2026-12-18
+
+Ran on the live Cloud deployment (release `57de93bf`; `comfyui-helm` pinned at `3f0bad8` = contract v3
++ the 40 candidate axes in `example_axes`): 121 jobs = the 120 pre-registered renders + one duplicate of
+the first graph.
+
+- **Determinism:** same graph submitted twice → **pixel-identical** (max abs diff 0; PNG sha differs only
+  by metadata). Z-Image is deterministic at a fixed seed on this host.
+- **Score** (criterion frozen): **17 of 40 hold, 23 wash.** Decision rule (≥ 8/40) met → the `washes`
+  label measured at the 2026-10-18 setting does not carry to the late window in this setting.
+- Fail breakdown (an axis can fail more than one): clip monotonicity 12, edge 11, luminance 10.
+
+Holds (17): `z_bw_film_stock`, `z_figure_ground_separation`, `z_film_grain`, `z_fog_density`,
+`z_geometric_vs_organic`, `z_light_source_position`, `z_mixed_color_sources`, `z_motion_blur_intensity`,
+`z_pro_mist_diffusion`, `z_sensor_noise_iso`, `z_shadow_depth`, `z_spatial_depth`, `z_subject_scale`,
+`z_sun_raking_angle`, `z_vanishing_point_position`, `z_volumetric_scattering`, `z_wet_vs_dry_reflectance`.
+
+Data: [`study/data/study02-2026-12-18.json`](data/study02-2026-12-18.json) (per-axis, per-strength
+lum/sat/edge/clip + holds), [`study/data/study02-rows-2026-12-18.jsonl`](data/study02-rows-2026-12-18.jsonl)
+(jobs, hashes); the 121 PNGs live outside git (`~/HAL-archive/measurements/study02-window-2026-12-18`).
+
+What it does and does not say: see §5 — still a cross-setting label comparison (the `washes` came from
+the 704 / seed-7 / fixed-prompt dose sweep). The within-setting control (same 40 at `start 0.0` in
+1024 / seed-11 / pos-prompt) is the secondary test and has not been run. Next: multi-seed replication of
+the 53 labels (seeds 23, 37).

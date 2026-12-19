@@ -23,6 +23,8 @@ so old workflows still load)
   HelmCollect  MODEL -> MODEL   mean activation at block K for a tag (run once per prompt)
   HelmVector   tags  -> STRING  axis = mean_pos - mean_neg -> reusable axis file
   HelmApply    MODEL -> MODEL   inject x + strength*axis at block K (chain several for multiple axes)
+  HelmExportAxis  STRING -> STRING   axis file -> base64 text (pair with SaveText) to move an axis off a session
+  HelmImportAxis  STRING -> STRING   base64 text -> user/steer/<axis>.safetensors (validated Helm axis)
 
 Model onboarding
   HelmProbe        MODEL -> MODEL  read EVERY block for a tag (run twice: pos, then neg)
@@ -34,8 +36,10 @@ Wire MODEL source -> HelmApply -> sampler. Works on any DiT exposing a `blocks`/
 `double_blocks`/`single_blocks` ModuleList (H3: blocks, dim 5376, block ~20; Z-Image/Lumina: layers,
 dim 3840, layers 9-21). Per-model defaults are in calibration.json; the axis scale is model-specific.
 """
+import base64
 import json
 import os
+import struct
 import time
 from functools import lru_cache, partial
 
@@ -121,7 +125,7 @@ def _meta_from_header(header):
     """Pure. safetensors metadata values are strings, so cast back; `''` is the encoding of None."""
     out = {}
     for k, v in header.items():
-        if k in ("dim", "block"):
+        if k in ("dim", "block", "helm_version"):
             try:
                 out[k] = int(v)
                 continue
@@ -1671,11 +1675,116 @@ class HelmApplyNode:
         return (mp,)
 
 
+def _parse_axis_bytes(raw):
+    """Pure. Validate a Helm axis `.safetensors` blob -> (header_len, header, meta). Raises ValueError."""
+    if len(raw) < 9:
+        raise ValueError("not a safetensors file (too short)")
+    n = struct.unpack("<Q", raw[:8])[0]
+    if n <= 0 or 8 + n > len(raw):
+        raise ValueError("not a safetensors file (bad header length)")
+    try:
+        hdr = json.loads(raw[8:8 + n].decode("utf-8"))
+    except Exception:
+        raise ValueError("not a safetensors file (header is not JSON)")
+    axis = hdr.get("axis")
+    if not isinstance(axis, dict):
+        raise ValueError("safetensors has no 'axis' tensor -- not a Helm axis")
+    shape = axis.get("shape") or []
+    if axis.get("dtype") != "F32" or len(shape) != 1:
+        raise ValueError(f"axis tensor must be F32 1-D, got {axis.get('dtype')} {shape}")
+    dim = int(shape[0])
+    if dim < 256:
+        raise ValueError(f"axis dim {dim} looks like a test stub, not a shipped axis")
+    if len(raw) != 8 + n + dim * 4:
+        raise ValueError("axis tensor bytes do not match its declared length")
+    meta = _meta_from_header(hdr.get("__metadata__") or {})
+    if meta.get("kind") != "axis":
+        raise ValueError("metadata kind is not 'axis'")
+    if meta.get("dim") not in (None, dim):
+        raise ValueError(f"metadata dim {meta.get('dim')} != tensor dim {dim}")
+    return n, hdr, meta
+
+
+class HelmExportAxis:
+    """Copy one axis file into base64 text so it can leave a session (pair with any node that saves text)."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "axis": ("STRING", {"default": "axis",
+                               "tooltip": "Name of the axis file to export (resolved like HelmApply: user/steer, models/steer, example_axes)."}),
+        }}
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("base64",)
+    FUNCTION = "run"
+    CATEGORY = "Helm/Lab"
+    DESCRIPTION = ("Lab: encode one axis (.safetensors) as base64 text. Connect to any node that saves text "
+                   "(e.g. SaveText) to download it. Paste it back with 'Helm Lab \u00b7 Import axis (base64)'.")
+    SEARCH_ALIASES = ["export axis", "share axis", "download axis", "base64"]
+
+    def run(self, axis):
+        name = str(axis or "").strip()
+        if not name:
+            raise ValueError("give the name of the axis to export")
+        path = _resolve_axis(name)
+        with open(path, "rb") as f:
+            raw = f.read()
+        _parse_axis_bytes(raw)
+        print(f"[helm] exporting axis '{name}' ({len(raw)} bytes) as base64")
+        return (base64.b64encode(raw).decode("ascii"),)
+
+
+class HelmImportAxis:
+    """Decode a base64 axis into user/steer/, validated as a Helm axis."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "text": ("STRING", {"default": "", "multiline": True,
+                                "tooltip": "Base64 text produced by 'Helm Lab \u00b7 Export axis (base64)'."}),
+            "axis": ("STRING", {"default": "axis",
+                                "tooltip": "Name to save it under in user/steer/ (letters, digits, - and _)."}),
+        }, "optional": {
+            "overwrite": ("BOOLEAN", {"default": False,
+                                      "tooltip": "Replace an existing user/steer/<axis>.safetensors. Off refuses."}),
+        }}
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("axis",)
+    FUNCTION = "run"
+    CATEGORY = "Helm/Lab"
+    DESCRIPTION = ("Lab: decode a base64 axis into user/steer/<axis>.safetensors, validated as a Helm axis "
+                   "(F32 1-D, kind=axis, declared length matches). Works from any session or machine.")
+    SEARCH_ALIASES = ["import axis", "share axis", "upload axis", "base64"]
+
+    def run(self, text, axis="axis", overwrite=False):
+        name = _safe_axis_name(axis)
+        clean = "".join(str(text or "").split())
+        if not clean:
+            raise ValueError("paste the base64 text produced by 'Helm Lab \u00b7 Export axis (base64)'")
+        try:
+            raw = base64.b64decode(clean, validate=True)
+        except Exception as e:
+            raise ValueError(f"text is not valid base64: {e}")
+        _n, _hdr, meta = _parse_axis_bytes(raw)
+        path = _axis_path(name)
+        if os.path.exists(path) and not overwrite:
+            raise ValueError(f"axis '{name}' already exists at {path}; enable overwrite=true to replace it")
+        os.makedirs(AXIS_DIR, exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(raw)
+        _write_meta(name, dict(meta))
+        print(f"[helm] imported axis '{name}' ({len(raw)} bytes, dim={meta.get('dim')}, block={meta.get('block')}) -> {path}")
+        return (name,)
+
+
 NODE_CLASS_MAPPINGS = {"HelmAxis": HelmAxis, "HelmShape": HelmShape, "HelmMix": HelmMix,
                        "HelmApplyNode": HelmApplyNode,
                        "HelmDial": HelmDial, "HelmMakeAxis": HelmMakeAxis,
                        "HelmCollect": HelmCollect, "HelmVector": HelmVector, "HelmApply": HelmApply,
-                       "HelmProbe": HelmProbe, "HelmProbeReport": HelmProbeReport}
+                       "HelmProbe": HelmProbe, "HelmProbeReport": HelmProbeReport,
+                       "HelmExportAxis": HelmExportAxis, "HelmImportAxis": HelmImportAxis}
 NODE_DISPLAY_NAME_MAPPINGS = {
     "HelmAxis": "Helm \u00b7 Axis",
     "HelmShape": "Helm \u00b7 Shape",
@@ -1688,4 +1797,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "HelmApply": "Helm Lab \u00b7 Apply axis (manual strength)",
     "HelmProbe": "Helm Lab \u00b7 Probe every block",
     "HelmProbeReport": "Helm Lab \u00b7 Probe report",
+    "HelmExportAxis": "Helm Lab \u00b7 Export axis (base64)",
+    "HelmImportAxis": "Helm Lab \u00b7 Import axis (base64)",
 }

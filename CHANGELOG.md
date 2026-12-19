@@ -2,6 +2,8 @@
 
 ## 0.5.0-dev (unreleased)
 
+- **Axis transfer (Lab)**: `HelmExportAxis` (axis -> base64 text, exact safetensors bytes) and `HelmImportAxis` (base64 -> validated `user/steer/<axis>.safetensors` + sidecar, refuses overwrite unless asked). Documented utility to move/share an axis between sessions or machines (see README 'Moving an axis between sessions'). `helm_version` in the header now parses as int.
+
 The core of the Helm 0.5 node family. Nothing here has been measured on a GPU yet; see `docs/SPEC-0.5.md`.
 
 - **Axis contract v3** (`docs/CONTRACT-V3.md`): `safe_max_at` (start/end window, steps, block, model, strength, n, measured) and `polarity` in the axis header; new axes save as `helm_version: 3`; `HelmApply` warns when applied at a `start_percent` other than the calibrated window (or when `dial` is used on a `safe_max` with no recorded window). `mood` records its production calibration (`-0.20 @ start 0.40, steps 8, n 5`) and polarity; `density` records polarity.

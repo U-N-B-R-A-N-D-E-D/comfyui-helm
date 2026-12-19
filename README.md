@@ -173,6 +173,8 @@ Measured with Helm: MiniMax H3 t2v (`mood`, `density`) and Z-Image. The models u
 | Helm Lab · Apply axis (manual strength) | `HelmApply` | `Helm/Lab` | Inject an axis with an explicit strength, block and mode. |
 | Helm Lab · Probe every block | `HelmProbe` | `Helm/Lab` | Onboard a new model: record every block. |
 | Helm Lab · Probe report | `HelmProbeReport` | `Helm/Lab` | Rank blocks by prompt separation. |
+| Helm Lab · Export axis (base64) | `HelmExportAxis` | `Helm/Lab` | Encode one axis file as base64 text to save or share (visible from search). |
+| Helm Lab · Import axis (base64) | `HelmImportAxis` | `Helm/Lab` | Decode a base64 axis into `user/steer/`, validated (visible from search). |
 
 Class names are unchanged from 0.3.x, so saved workflows still load; only the menu location and display names changed. The Lab nodes are flagged `DEPRECATED`, which is ComfyUI's supported way to hide a node from search by default (they still load and run; turn on "show deprecated nodes" in the ComfyUI settings to find them again).
 
@@ -186,6 +188,14 @@ Class names are unchanged from 0.3.x, so saved workflows still load; only the me
 - **`HelmApply` (MODEL → MODEL):** injects `x + strength * axis` at block K during sampling. `block = -1` adopts the block recorded in the header; the dial (0.0–1.0) scales inside `safe_max`; the node's `axis library` picker is populated from `/helm/axes`; an axis without `safe_max` logs a warning and runs unclamped; `start_percent`/`end_percent` window the injection; chained nodes compose. Optional: `mode` — `push` (the published one), `norm` (rescale each token to its original norm), or `clamp` (move the projection inside a `clamp_k·‖x‖` budget); plus `mask` + `layout` (`h_w`, `t_h_w`, `h_w_t`) + `grid` (H,W[,T]) + `mask_offset` (the leading packed rows to skip) for a regional application. `mask_offset` is required when the model packs extra rows before the visual tokens: Z-Image has 32 rows before its 4096 spatial tokens (`grid=64,64`, `mask_offset=32`), and H3 packs `[text|cond|audio|video]`, so the offset is the row count before the video slice. The mask is refused unless `mask_offset + grid` tokens == block sequence. Every run logs the block shape once (`[helm] shape debug: ...`) so the token layout is discovered, never guessed. If the axis records `safe_max_at` (the window and steps at which `safe_max` was measured), applying at a different `start_percent` logs a warning: the band is not transferable between windows. `polarity` in the header records what +strength and −strength mean (e.g. `mood`: positive desaturates).
 - **`HelmProbe` (MODEL → MODEL):** profiles an uncalibrated model by recording activations across every transformer block simultaneously in one pass. Run it twice — tag `probe_pos` with the first prompt, `probe_neg` with the contrasting one — then feed both tags to `HelmProbeReport`.
 - **`HelmProbeReport` (tags → INT):** a per-block separation ranking; writes `ComfyUI/user/steer/probe_report.json` and outputs the middle-band peak block as a starting point for calibration — a measurement, not a validated block picker.
+
+**Moving an axis between sessions.** `Helm Lab · Export axis (base64)` (`HelmExportAxis`) reads one axis and returns its exact `.safetensors` bytes as base64 text; connect it to any node that saves text (e.g. `SaveText`) to download a `.txt`, then decode it locally:
+
+```bash
+python -c "import base64,pathlib,sys; pathlib.Path(sys.argv[2]).write_bytes(base64.b64decode(open(sys.argv[1]).read()))" axis.b64 h3_light_angle.safetensors
+```
+
+`Helm Lab · Import axis (base64)` (`HelmImportAxis`) takes the base64 text, validates the safetensors header (F32 1-D `axis` tensor, `kind=axis`, declared length matches) and writes `user/steer/<axis>.safetensors` with its sidecar; it refuses to replace an existing file unless `overwrite=true`. Both are visible from node search (not `DEPRECATED`) so they can be found; the other Lab nodes stay hidden.
 
 ### Run as an app via the Comfy SDK
 

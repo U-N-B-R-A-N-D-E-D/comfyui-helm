@@ -255,8 +255,10 @@ safe band.
 **Step window.** At `start_percent = 0.6`, middle strength, 40/43 washes and 10/10 holds pass the
 per-point edge + luminance conditions against the corrected per-axis baseline (see
 [`study/WINDOW-LEAD.md`](../study/WINDOW-LEAD.md)). That is one dose point per axis: the
-monotone-CLIP clause cannot be evaluated there. Study 02 re-doses the 40 passing axes at the three
-Study 01 strengths at `start 0.6` and applies the full criterion (pre-registered).
+monotone-CLIP clause cannot be evaluated there. **Study 02 (ran 2026-12-18):** the 40 passing axes
+re-dosed at the three Study 01 strengths at `start 0.6` (120 renders, 1024, seed 11, pos prompt) give
+**17/40 hold** under the full criterion (pre-registered rule ≥ 8/40 met); same-graph repeat is
+pixel-identical. Details: `study/WINDOW-LEAD.md` §6, `study/data/study02-2026-12-18.json`.
 
 **Where (regional masks).** Z-Image packs 32 text/cond rows before its 4096 spatial tokens, so a
 64x64 mask needs `mask_offset=32` (4128 = 32 + 4096); without it the node refuses. Three 1024^2 demos

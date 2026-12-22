@@ -110,7 +110,7 @@ The Subtle axes and the Z-Image "less clutter" axis have no clear real pair with
 
 ## Build your own axis in 60 seconds
 
-Open "Helm 3. Make your own axis", type two prompts (**with the idea**, **without the idea**; change only the idea) and press Run. **Helm · Make Axis** runs both contrast passes in one execution, saves the axis to `ComfyUI/user/steer/`, and the **Dial** picks it up. Its safe range is an estimate (0.5% of the activation norm), not a measurement: trust the Before | After picture.
+Open "Helm 3. Make your own axis", type two prompts (**with the idea**, **without the idea**; change only the idea) and press Run. **Helm · Make Axis** runs both contrast passes in one execution, saves the axis to `ComfyUI/user/steer/`, and the **Dial** picks it up. Its safe range is an estimate (0.5% of the activation norm), not a measurement: trust the Before | After picture. For MiniMax H3, connect the AV latent from **MiniMax H3 Image to Video** (or **Empty MiniMax H3 AV Latent**) to the `latent` input; the node works on H3 and Z-Image.
 
 The manual route still exists under `Helm/Lab`: `Record activations` (run twice) → `Build axis from two recordings` (`HelmCollect(tag=pos)` + `HelmCollect(tag=neg)` → `HelmVector`). Point `Apply axis (manual strength)` (`HelmApply`) at the result. `block=-1` reads the block from the file header; `safe_max` keeps the dial inside the measured band. No training, no adapter, no checkpoint.
 
@@ -135,7 +135,7 @@ Open ComfyUI's **Templates** browser and search **`helm`**, or drag a workflow f
 | :--- | :--- | :--- |
 | **Helm 1. Start here (Z-Image)** | **Z-Image** | Dial + Before \| After. Core ComfyUI nodes only; consumer GPU. |
 | **Helm 2. Video (MiniMax H3)** | **MiniMax H3** (video) | The same Dial on video; renders Before and After. Needs the H3 UNet (~21 GB int8, not for 24 GB) + Qwen3-VL 32B text encoder. |
-| **Helm 3. Make your own axis** | **Z-Image** | **Make Axis** -> **Dial**. Image models with plain text prompts. |
+| **Helm 3. Make your own axis** | **Z-Image** | **Make Axis** -> **Dial**. Z-Image template; the same node also runs on MiniMax H3 when you pass the H3 AV latent. |
 | **Helm 4. Chain ideas (Axis → Apply)** | **Z-Image** | The two-node minimal path of the 0.5 chain, with Before \| After. |
 | **Helm 5. Shape and mix (Axis × 3 → Mix → Shape → Apply)** | **Z-Image** | Three ideas mixed, then one signed amount. Shape and Mix are experimental. |
 | **Helm 6. Build a multipurpose axis from prompt pairs** | **Z-Image** | An Axis built from three with/without pairs on different subjects, then applied. |
@@ -181,7 +181,7 @@ Class names are unchanged from 0.3.x, so saved workflows still load; only the me
 **Helm 0.5 (in development).** Four small nodes chained through one custom `HELM` type: `Axis` (what) -> `Shape` (how much, when) -> `Mix` (combine) -> `Apply` (where). The minimum path is two nodes, `Axis -> Apply` (amount 0.5, the whole clip, all steps). See [docs/SPEC-0.5.md](docs/SPEC-0.5.md) for the design, what is experimental, and what still has to be measured on a GPU.
 
 - **`HelmDial` (MODEL → MODEL):** `axis` is a menu of human names: *Essentials* (axes this repo's benchmark shows hold, ordered by visible impact; listed only when the axis file is on disk; catalog in `axes_catalog.json`), *Subtle* (hold, but little visible change) then *Custom* (everything else, including axes made by Make Axis). `amount` maps 0 → `safe_max` recorded in the axis header (falling back to the catalog's highest tested strength); it never extrapolates. Delegates to `HelmApply`, so the hook is the same code. Refuses, in plain words, an axis made for another model. Optional `axis_from` takes the `axis` output of Make Axis.
-- **`HelmMakeAxis` (MODEL + CLIP + LATENT → MODEL, STRING):** encodes the two prompts, runs two short renders through ComfyUI's own sampler with the same hook machinery as `HelmCollect`, subtracts the means (same arithmetic as `HelmVector`), and saves a self-describing axis with an *estimated* conservative `safe_max` (0.5% of the activation norm; stored with `safe_max_source`, never presented as verified). Works with models that take plain text conditioning (Z-Image today); for H3 build axes with the Lab nodes.
+- **`HelmMakeAxis` (MODEL + CLIP + LATENT → MODEL, STRING):** encodes the two prompts, runs two short renders through ComfyUI's own sampler with the same hook machinery as `HelmCollect`, subtracts the means (same arithmetic as `HelmVector`), and saves a self-describing axis with an *estimated* conservative `safe_max` (0.5% of the activation norm; stored with `safe_max_source`, never presented as verified). Runs on models with plain text conditioning (Z-Image) and on MiniMax H3 video when the AV latent is connected (pass the latent from `MiniMaxH3ImageToVideo` or `EmptyMiniMaxH3LatentAV`); see [`docs/GPU-VALIDATION-0.5.md`](docs/GPU-VALIDATION-0.5.md).
 
 - **`HelmCollect` (MODEL → MODEL):** hooks `diffusion_model.<blocks>[K]`, accumulates the mean activation across sampling steps, and writes `ComfyUI/user/steer/<tag>.safetensors` once per run. Includes `cond_only` to isolate conditional batch items.
 - **`HelmVector` (tags → STRING):** computes `axis = mean_pos - mean_neg` and saves a self-describing `.safetensors` axis with its dim, block, model, module, norm, and optional `safe_max` embedded in the header.

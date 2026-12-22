@@ -1116,8 +1116,8 @@ class HelmMakeAxis:
         return {"required": {
             "model": ("MODEL", {"tooltip": "The model you will render with, after any sampling-shift node."}),
             "clip": ("CLIP", {"tooltip": "The text encoder of the same model."}),
-            "latent": ("LATENT", {"tooltip": "An empty latent. Its size is used for the two short test renders; "
-                                  "a small size (512) is enough and faster."}),
+            "latent": ("LATENT", {"tooltip": "An empty latent (Z-Image), or the AV latent from MiniMax H3 Image to Video. "
+                                  "Its size is used for the two short test renders; a small size (512) is enough and faster."}),
             "with_idea": ("STRING", {"multiline": True, "default": "a quiet street at dawn, thick fog, documentary photography",
                                      "tooltip": "A prompt that HAS the idea. Keep everything else the same as the other prompt."}),
             "without_idea": ("STRING", {"multiline": True, "default": "a quiet street at dawn, clear air, documentary photography",
@@ -1347,8 +1347,9 @@ class HelmAxis:
             "model": ("MODEL", {"tooltip": "Needed to build from prompts. In library mode it is optional and only used "
                                            "to refuse an idea made for another model early."}),
             "clip": ("CLIP", {"tooltip": "The text encoder of the same model. Needed to build from prompts."}),
-            "latent": ("LATENT", {"tooltip": "An empty latent; its size is used for the short test renders. A small "
-                                             "size (512) is enough and faster. Needed to build from prompts."}),
+            "latent": ("LATENT", {"tooltip": "An empty latent (Z-Image), or the AV latent from MiniMax H3 Image to Video. "
+                                             "Its size is used for the short test renders. A small size (512) is enough and faster. "
+                                             "Needed to build from prompts."}),
             "pairs": ("STRING", {"multiline": True, "default":
                                  "a quiet street at dawn, thick fog || a quiet street at dawn, clear air\n"
                                  "a mountain lake, thick fog || a mountain lake, clear air\n"

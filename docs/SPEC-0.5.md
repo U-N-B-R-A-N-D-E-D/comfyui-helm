@@ -1,7 +1,8 @@
 # Helm 0.5 spec (core)
 
-Status: implemented in `feat/helm-0.5-core`, unit-tested on synthetic tensors, **not yet run on a GPU**. Nothing in
-this document is a measured result.
+Status: implemented in `feat/helm-0.5-core`, unit-tested on synthetic tensors, **smoke-tested on GPU on
+2026-12-22** (Z-Image, Krea 2 and MiniMax H3; see [`GPU-VALIDATION-0.5.md`](GPU-VALIDATION-0.5.md)). That smoke
+test exercised the node path only; it is not a quality or dose benchmark, so nothing below becomes a measured claim.
 
 The M0 harness that will decide what is measured is in [`bench/README.md`](../bench/README.md). It runs on a CPU
 for the plan, the synthetic pipeline test and the report; only `execute` needs a GPU. Its first case is Helm's H3
@@ -135,9 +136,10 @@ ships as **experimental**.
 
 ## What is experimental
 
-- **Time curve:** the layout is derived from source and unit-tested on synthetic tensors, never run on real H3
-  activations. Whether per-frame steering of the residual stream gives a per-frame visual effect is unknown (attention
-  mixes frames in later blocks). Only MiniMax H3 is supported.
+- **Time curve:** the layout is derived from source and unit-tested on synthetic tensors, and the node path has a
+  GPU smoke test on H3 (2026-12-22, ramp + early stage ran and changed the clip). Whether per-frame steering of the
+  residual stream gives a proportional per-frame visual effect, and how latent frames map to pixel frames, is still
+  unmeasured (attention mixes frames in later blocks). Only MiniMax H3 is supported.
 - **Stage:** the gating maths and hook path are tested; the visual claim "early = composition, late = finish" is
   untested for these axes.
 - **Debias:** the projection maths is tested on synthetic vectors; whether it removes visible tints without weakening the

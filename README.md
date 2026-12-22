@@ -154,7 +154,7 @@ Open ComfyUI's **Templates** browser and search **`helm`**, or drag a workflow f
 | `ltx_t2v_helm.json` | LTX-2.3 (video) | Helm control inside the grouped node. *(`tested: false`.)* |
 | `api/h3_t2v_helm_api.json` | Comfy SDK / API | API-format workflow driven by `app/run_helm.py`. |
 
-Measured with Helm: MiniMax H3 t2v (`mood`, `density`) and Z-Image. The models used for generation elsewhere (Krea 2 stills, Qwen Image Edit, LTX/Flux tests) are **not** Helm-measured: Krea 2 templates are wired without a calibration entry, LTX ships `tested: false`, Qwen-Image/SD3 are refused by the tuple guard until declared/measured, and Flux is declared but has no dose. No Helm claim rests on them.
+Measured with Helm: MiniMax H3 t2v (`mood`, `density`) and Z-Image. The models used for generation elsewhere (Krea 2 stills, Qwen Image Edit, LTX/Flux tests) are **not** Helm-measured: Krea 2 has an untested calibration entry and a core 0.5 smoke test but no measured axes, FLUX.2 Klein has a core 0.5 smoke test and no measured axis, LTX ships `tested: false`, and Qwen-Image/SD3 are refused by the tuple guard until declared/measured. No Helm claim rests on them.
 
 ## How It Works
 

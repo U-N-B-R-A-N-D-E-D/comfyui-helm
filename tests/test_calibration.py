@@ -15,6 +15,12 @@ class MiniMaxH3(torch.nn.Module):
         self.blocks = torch.nn.ModuleList([torch.nn.Identity() for _ in range(6)])
 
 
+class SingleStreamDiT(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.blocks = torch.nn.ModuleList([torch.nn.Identity() for _ in range(28)])
+
+
 class MysteryDiT(torch.nn.Module):
     def __init__(self):
         super().__init__()
@@ -34,6 +40,13 @@ def test_calib_for_matches_h3_entry(helm):
 
 def test_calib_for_unknown_returns_none(helm):
     assert helm.nodes._calib_for(_mp_with(MysteryDiT())) is None
+
+
+def test_calib_for_matches_krea2(helm):
+    entry = helm.nodes._calib_for(_mp_with(SingleStreamDiT()))
+    assert entry is not None
+    assert entry["module"] == "blocks" and entry["default_block"] == 14
+    assert entry["dim"] == 6144 and entry["tested"] is False
 
 
 def test_calibration_json_ltx_uses_transformer_blocks(helm):

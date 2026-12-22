@@ -3,6 +3,7 @@
 ## 0.5.0-dev (unreleased)
 
 - **Axis transfer (Lab)**: `HelmExportAxis` (axis -> base64 text, exact safetensors bytes) and `HelmImportAxis` (base64 -> validated `user/steer/<axis>.safetensors` + sidecar, refuses overwrite unless asked). Documented utility to move/share an axis between sessions or machines (see README 'Moving an axis between sessions'). `helm_version` in the header now parses as int.
+- **Negative result (2026-12-21)**: `h3_light_angle @ start 0.40` does not hold on H3 i2v (in-band mean pixel change 0.9–1.4/255, left–right lighting <0.3 luma, structCorr ≥ 0.999; no blind A/B/C warranted). Not shipped; `safe_max` stays unset; next test is an early window (`0.0`/`0.20`). See `docs/MEASURED-IN-PRODUCTION.md`.
 
 The core of the Helm 0.5 node family. Nothing here has been measured on a GPU yet; see `docs/SPEC-0.5.md`.
 

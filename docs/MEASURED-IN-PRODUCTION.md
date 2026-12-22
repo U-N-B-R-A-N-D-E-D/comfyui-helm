@@ -127,3 +127,37 @@ Two things worth recording:
   picture, not a measurement.
 
 Attribution for v11 rows: release `aad503dc` (`dep-2943b42f`), ComfyUI `v0.48.0`, Helm pin unchanged.
+
+## Negative row — `h3_light_angle @ start 0.40` (2026-12-21)
+
+Reported from the same production consumer (AIChillect) after Helm built the proposed non-colour H3
+axis. **Verdict: does not hold at this window; `safe_max` stays unset; not shipped in
+`example_axes/`.**
+
+- **Axis:** `h3_light_angle` — diff-in-means of two H3 prompts at block 20 (dim 5376, norm
+  1285.444, sha256 `5fded9c6…c87975`); positive = low raking side sunlight, negative = high
+  perpendicular light from above. Re-imported on the shared deployment with `HelmImportAxis` after a
+  worker recycle cleared `user/steer/`.
+- **Setting:** Build v15 (`cf0764fa`, `comfyui-helm@f47c435`), H3 i2v `fast8` 124f, seed 1209,
+  2026-12-09 still/prompt, block 20, **`start_percent 0.40` / `end_percent 1.0`**, control reused
+  (H3 deterministic at a fixed seed), all on-arms `applied: true`.
+
+| strength | chroma | luma Δ | contrast Δ | meanAbsDiff (0–255) | left−right Δ (luma) | structCorr | hfFlat ratio |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 (control) | 3.585 | — | — | — | — | 1.000 | — |
+| +0.10 | 3.541 | +0.29 | +0.06 | 0.89 | −0.08 | 0.9994 | 0.965 |
+| +0.20 | 3.495 | +0.58 | +0.17 | 1.10 | −0.19 | 0.9992 | 0.938 |
+| +0.30 | 3.440 | +0.90 | +0.24 | 1.36 | −0.29 | 0.9990 | 0.948 |
+| +0.60 | 3.277 | +1.76 | +0.47 | 2.14 | −0.51 | 0.9979 | 0.912 |
+| +1.00 | 3.131 | +3.12 | +0.89 | 3.45 | −0.96 | 0.9957 | 0.863 |
+
+**Reading.** In the normal band (`+0.10`–`+0.30`) the change is invisible: mean absolute pixel
+change 0.89–1.36/255, left–right lighting asymmetry <0.3 luma, gradient energy <0.5%, structCorr
+≥ 0.999, flat-region HF 0.94–0.97× control. No raking-light shift, so **no blind A/B/C was warranted
+at this window**. Above the band (`+0.60`/`+1.00`) the response is monotone but still a subtle
+exposure/shading shift, and at `+1.00` flat-region HF falls to 0.863× (below the 0.85 fidelity
+floor). `start 0.40` is the late window that works for colour (`mood`); light direction is likely
+decided in early steps. **Next fair test:** the same axis/pair at `start_percent 0.0` or `0.20`.
+
+Evidence: `aichillect` commit `6f98b99` (`bench/helm-light-angle-2026-12-21.md` and `.jsonl`, 7
+rows); pair dirs on cdmx `~/.hal/helm-pairs/light-angle-win040-s1209{,-hi}`.
